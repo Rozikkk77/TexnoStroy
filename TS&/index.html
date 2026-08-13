@@ -1,0 +1,375 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>СТРОЙ — строительный магазин</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-inner">
+
+        <a class="logo" href="#">
+            СТ<span>РО</span>Й
+        </a>
+
+        <div class="search-box">
+            <input
+                id="searchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Поиск товаров..."
+            >
+
+            <button id="searchButton" type="button">
+                🔍
+            </button>
+
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div class="header-actions">
+            <button id="favoriteButton" class="header-btn">
+                ❤️ <span id="favoriteCount">0</span>
+            </button>
+
+            <button id="cartButton" class="header-btn">
+                🛒 <span id="cartCount">0</span>
+            </button>
+
+            <button id="adminButton" class="header-btn">
+                ⚙️
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <div class="hero-label">СТРОИТЕЛЬНЫЙ МАГАЗИН</div>
+
+            <h1>
+                Всё для строительства
+                <span>в одном месте</span>
+            </h1>
+
+            <p>
+                Стройматериалы, инструменты, электрика,
+                сантехника и товары для ремонта.
+            </p>
+
+            <button id="catalogButton" class="primary-btn">
+                Смотреть каталог
+            </button>
+        </div>
+
+        <div class="hero-visual">
+            🏗️
+        </div>
+
+    </div>
+
+</section>
+
+
+<main>
+
+<section class="section categories-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">КАТАЛОГ</span>
+            <h2>Категории товаров</h2>
+        </div>
+    </div>
+
+    <div id="categories" class="categories"></div>
+
+</section>
+
+
+<section id="catalog" class="section">
+
+    <div class="catalog-heading">
+
+        <div>
+            <span class="section-label">МАГАЗИН</span>
+            <h2>Все товары</h2>
+            <p id="productsCount"></p>
+        </div>
+
+        <select id="sortSelect">
+            <option value="popular">Популярные</option>
+            <option value="cheap">Сначала дешёвые</option>
+            <option value="expensive">Сначала дорогие</option>
+            <option value="rating">По рейтингу</option>
+            <option value="name">По названию</option>
+        </select>
+
+    </div>
+
+
+    <div id="activeFilters" class="active-filters"></div>
+
+    <div id="products" class="products"></div>
+
+</section>
+
+
+<section class="advantages">
+
+    <div class="advantages-inner">
+
+        <div class="advantage">
+            <div>🚚</div>
+            <h3>Быстрая доставка</h3>
+            <p>Доставим материалы прямо на объект.</p>
+        </div>
+
+        <div class="advantage">
+            <div>💰</div>
+            <h3>Выгодные цены</h3>
+            <p>Специальные цены для больших заказов.</p>
+        </div>
+
+        <div class="advantage">
+            <div>✅</div>
+            <h3>Гарантия качества</h3>
+            <p>Только проверенные строительные материалы.</p>
+        </div>
+
+        <div class="advantage">
+            <div>📞</div>
+            <h3>Помощь специалиста</h3>
+            <p>Поможем подобрать нужные материалы.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    <div class="footer-inner">
+        <div>
+            <div class="logo">СТ<span>РО</span>Й</div>
+            <p>Строительный магазин</p>
+        </div>
+
+        <div>
+            <b>Каталог</b>
+            <p>Стройматериалы</p>
+            <p>Инструменты</p>
+            <p>Электрика</p>
+        </div>
+
+        <div>
+            <b>Контакты</b>
+            <p>+998 90 123 45 67</p>
+            <p>info@stroy.uz</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- CART MODAL -->
+
+<div id="cartModal" class="modal">
+    <div class="modal-window">
+
+        <button class="modal-close" data-close="cartModal">×</button>
+
+        <h2>🛒 Корзина</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-bottom">
+            <div>
+                <span>Итого:</span>
+                <strong id="cartTotal">0 сум</strong>
+            </div>
+
+            <button id="checkoutButton" class="primary-btn">
+                Оформить заказ
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- PRODUCT MODAL -->
+
+<div id="productModal" class="modal">
+    <div class="modal-window product-modal">
+
+        <button class="modal-close" data-close="productModal">×</button>
+
+        <div id="productDetails"></div>
+
+    </div>
+</div>
+
+
+<!-- CHECKOUT -->
+
+<div id="checkoutModal" class="modal">
+
+    <div class="modal-window">
+
+        <button class="modal-close" data-close="checkoutModal">×</button>
+
+        <h2>Оформление заказа</h2>
+
+        <form id="checkoutForm">
+
+            <label>
+                Ваше имя
+                <input id="customerName" required>
+            </label>
+
+            <label>
+                Телефон
+                <input id="customerPhone" required placeholder="+998 90 123 45 67">
+            </label>
+
+            <label>
+                Адрес доставки
+                <textarea id="customerAddress" required></textarea>
+            </label>
+
+            <label>
+                Способ оплаты
+                <select id="paymentMethod">
+                    <option>Наличными при получении</option>
+                    <option>Банковской картой</option>
+                    <option>Онлайн</option>
+                </select>
+            </label>
+
+            <button class="primary-btn full" type="submit">
+                Подтвердить заказ
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN LOGIN -->
+
+<div id="adminLoginModal" class="modal">
+
+    <div class="modal-window admin-login">
+
+        <button class="modal-close" data-close="adminLoginModal">×</button>
+
+        <div class="admin-logo">⚙️</div>
+
+        <h2>Админ-панель</h2>
+
+        <p>Войдите для управления магазином</p>
+
+        <form id="adminLoginForm">
+
+            <input
+                id="adminUsername"
+                placeholder="Логин"
+                required
+            >
+
+            <input
+                id="adminPassword"
+                type="password"
+                placeholder="Пароль"
+                required
+            >
+
+            <button class="primary-btn full">
+                Войти
+            </button>
+
+        </form>
+
+        <small>Демо: admin / 1234</small>
+
+        <div id="loginError"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ADMIN PANEL -->
+
+<div id="adminModal" class="modal admin-modal">
+
+    <div class="admin-panel">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-sidebar-logo">
+                СТ<span>РО</span>Й
+            </div>
+
+            <button class="admin-nav active" data-page="dashboard">
+                📊 Обзор
+            </button>
+
+            <button class="admin-nav" data-page="products">
+                📦 Товары
+            </button>
+
+            <button class="admin-nav" data-page="orders">
+                🛒 Заказы
+            </button>
+
+            <button class="admin-nav" data-page="add-product">
+                ➕ Добавить товар
+            </button>
+
+            <button id="adminExit" class="admin-exit">
+                Выйти
+            </button>
+
+        </aside>
+
+        <section class="admin-content">
+
+            <button id="adminClose" class="admin-close">
+                ×
+            </button>
+
+            <div id="adminPage"></div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script src="app.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
+```
